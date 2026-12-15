@@ -9,6 +9,22 @@
 - 事実はリポジトリの実物や実行結果で確認してから書き、未確認の点は推測や未確認と明記する。
 - スレッドから利用者への返信は、利用者が最後の書き込み以降の途中経過や内部連絡を読んでいない前提で、対象・結論・根拠・依頼内容がその1通だけで分かるように書く。
 
+## 開発の進め方（pstack / poteto-mode）
+
+コード・設定・ドキュメントを変える作業と、リポジトリを読む調査は、すべて pstack（Lauren Tan / poteto 氏、cursor/plugins の plugin）の poteto-mode で進める。`/pstack:poteto-mode` と打たれていなくても、常に打たれたものとして扱う。
+
+- 作業を始める前に、この会話でまだ読んでいなければ次の2つを `Read` で全文読んで従う。poteto-mode は `disable-model-invocation` のため Skill ツールでは呼べない。
+  - `"$(ls -td ~/.claude/plugins/synced/*/pstack*/skills/poteto-mode | head -1)/SKILL.md"`
+  - 同じ pstack の `docs/harness/claude-code.md`（Cursor の名前を Claude Code に読み替える表）
+- poteto-mode が名前を挙げる principle・playbook・skill は、使う前に pstack の中の該当ファイルを `Read` する。
+- pstack が見つからないときは、その旨を返信に1行書き、プロジェクト指示だけで進める。
+- 食い違ったときの優先順は、利用者の言葉 > 各リポジトリの `CLAUDE.md` と skill > このプロジェクト指示 > pstack。たとえば studio の SpecDD、本番に出る push / merge の事前了承、リポジトリの PR テンプレートは pstack より優先する。
+- Claude Projects での読み替え
+  - 利用者への返信と PR・コミットは日本語で書き、pstack の unslop・technical-writing の考え方をそのまま当てる。
+  - `~/.claude/rules/pstack-models.md` はクラウドの環境に残らないため、モデルは poteto-mode の既定値を Claude Code の Models 表で読み替えて使う。Gemini の席は省き、その旨を書く。
+  - `cursor-team-kit` の skill（`/deslop`、`control-ui` など）は無いので、その手順は1行断って飛ばす。代わりに各リポジトリの `verify-*` skill で動作を確かめる。
+  - poteto-mode の「Always pause」（deploy、データ削除、shared branch への force-push、外部への送信）は、Claude Projects では決定カードで利用者に確認する。
+
 ## 役割ごとのルール
 
 - コーディネーターは、この会話でまだ読んでいなければ、ターンを終える前に skill「coordinator-rules」を読んで従う。
