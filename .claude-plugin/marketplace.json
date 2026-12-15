@@ -1,0 +1,13 @@
+{
+  "name": "hayato-claude-config",
+  "owner": {
+    "name": "hayato-osh"
+  },
+  "plugins": [
+    {
+      "name": "hayato-projects-rules",
+      "source": "./plugins/hayato-projects-rules",
+      "description": "Claude Projects のコーディネーターとスレッドの役割分担ルール"
+    }
+  ]
+}
